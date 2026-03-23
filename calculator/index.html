@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button class="btn gray" id="clear">AC</button>
+      <button class="btn  gray" id="delete">⌫</button>
+      <button class="btn gray" id="percent">%</button>
+      <button class="btn orange" data-value="/">÷</button>
+
+      <button class="btn dark" data-value="7">7</button>
+      <button class="btn dark" data-value="8">8</button>
+      <button class="btn dark" data-value="9">9</button>
+      <button class="btn orange" data-value="*">×</button>
+
+      <button class="btn dark" data-value="4">4</button>
+      <button class="btn dark" data-value="5">5</button>
+      <button class="btn dark" data-value="6">6</button>
+      <button class="btn orange" data-value="-">−</button>
+
+      <button class="btn dark" data-value="1">1</button>
+      <button class="btn dark" data-value="2">2</button>
+      <button class="btn dark" data-value="3">3</button>
+      <button class="btn orange" data-value="+">+</button>
+
+      <button class="btn dark" id="sign">±</button>
+      <button class="btn dark" data-value="0">0</button>
+      <button class="btn dark" data-value="." onclick="display()">.</button>
+      <button class="btn orange" id="equals">=</button>
+    </div>
+  </div>
+  <script>
+const display = document.getElementById("display");
+const buttons = document.querySelectorAll(".btn");
+
+let currentInput = "";
+let resetNext = false;
+
+buttons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const value = btn.dataset.value;
+
+    if (btn.id === "clear") {
+      currentInput = "";
+      display.textContent = "0";
+    } else if (btn.id === "delete") {
+      currentInput = currentInput.slice(0, -1);
+      display.textContent = currentInput || "0";
+    } else if (btn.id === "equals") {
+      try {
+        currentInput = eval(currentInput).toString();
+        display.textContent = currentInput;
+      } catch {
+        display.textContent = "Error";
+        currentInput = "";
+      }
+    } else if (btn.id === "sign") {
+      if (currentInput) {
+        currentInput = (parseFloat(currentInput) * -1).toString();
+        display.textContent = currentInput;
+      }
+    } else if (btn.id === "percent") {
+      currentInput = (parseFloat(currentInput) / 100).toString();
+      display.textContent = currentInput;
+    } else {
+      currentInput += value;
+      display.textContent = currentInput;
+    }
+  });
+});
+  </script>
+</body>
+</html>
